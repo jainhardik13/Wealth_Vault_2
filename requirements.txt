@@ -1,0 +1,25 @@
+# Flexible Requirements (compatible with most Python versions)
+Flask>=3.0.0
+gunicorn>=21.2.0; sys_platform != 'win32'  # Skip on Windows
+
+# Database
+Flask-SQLAlchemy>=3.0.0
+
+# Authentication
+Flask-Bcrypt>=1.0.0
+Flask-Login>=0.6.0
+
+# Zerodha Integration
+kiteconnect>=5.0.0
+
+# AI Integration
+google-generativeai>=0.3.0
+
+# Utilities
+python-dotenv>=1.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+requests>=2.31.0
+
+# PostgreSQL (optional)
+psycopg2-binary>=2.9.0

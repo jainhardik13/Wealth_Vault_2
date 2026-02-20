@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Portfolio Tracker{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 800px; margin-top: 3rem;">
+    <div class="profile-card">
+        <div class="success-icon">✅</div>
+        <h1>Login Successful!</h1>
+        <p class="subtitle">Welcome to your Portfolio Tracker</p>
+        
+        <div class="user-info">
+            <h2>Your Account Information</h2>
+            <div class="info-row">
+                <span class="label">Email:</span>
+                <span class="value">{{ current_user.email }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Account Created:</span>
+                <span class="value">{{ current_user.created_at.strftime('%B %d, %Y') }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Zerodha Connected:</span>
+                <span class="value">
+                    {% if current_user.has_zerodha_connected() %}
+                        ✅ Yes
+                    {% else %}
+                        ❌ Not Connected
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+
+        <div class="next-steps">
+            <h2>🚀 Coming Soon</h2>
+            <ul>
+                <li>📊 Portfolio Dashboard</li>
+                <li>📈 Manual Holdings Management</li>
+                <li>👀 Watchlist</li>
+                <li>🔗 Zerodha Integration</li>
+                <li>🤖 AI-Powered Insights</li>
+                <li>💹 XIRR Calculation</li>
+            </ul>
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-secondary">Logout</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .profile-card {
+        background: white;
+        padding: 3rem;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .success-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        animation: bounce 0.6s ease-in-out;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+
+    .profile-card h1 {
+        color: #667eea;
+        margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+        color: #666;
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+    }
+
+    .user-info {
+        background: #f8f9fa;
+        padding: 2rem;
+        border-radius: 12px;
+        margin: 2rem 0;
+        text-align: left;
+    }
+
+    .user-info h2 {
+        margin-bottom: 1.5rem;
+        color: #333;
+        font-size: 1.3rem;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 1rem 0;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-row .label {
+        font-weight: 600;
+        color: #666;
+    }
+
+    .info-row .value {
+        color: #333;
+    }
+
+    .next-steps {
+        background: linear-gradient(135deg, #667eea20, #764ba220);
+        padding: 2rem;
+        border-radius: 12px;
+        margin: 2rem 0;
+    }
+
+    .next-steps h2 {
+        margin-bottom: 1rem;
+        color: #667eea;
+    }
+
+    .next-steps ul {
+        list-style: none;
+        padding: 0;
+        text-align: left;
+    }
+
+    .next-steps li {
+        padding: 0.8rem 0;
+        font-size: 1.1rem;
+        color: #333;
+    }
+
+    .actions {
+        margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+        .profile-card {
+            padding: 2rem 1.5rem;
+        }
+        
+        .info-row {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+    }
+</style>
+{% endblock %}
